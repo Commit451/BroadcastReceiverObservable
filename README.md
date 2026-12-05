@@ -1,7 +1,18 @@
 # BroadcastReceiverObservable
 Turn a `BroadcastReceiver` into an RxJava `Observable`
 
-[![Build Status](https://travis-ci.org/Commit451/BroadcastReceiverObservable.svg?branch=master)](https://travis-ci.org/Commit451/BroadcastReceiverObservable) [![](https://jitpack.io/v/Commit451/BroadcastReceiverObservable.svg)](https://jitpack.io/#Commit451/BroadcastReceiverObservable)
+[![Build](https://github.com/Commit451/BroadcastReceiverObservable/actions/workflows/ci.yml/badge.svg)](https://github.com/Commit451/BroadcastReceiverObservable/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/com.commit451/broadcastreceiverobservable.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.commit451/broadcastreceiverobservable)
+
+## Dependency
+
+Add `mavenCentral()` to your dependency repositories, then use the latest published version:
+
+```kotlin
+dependencies {
+    implementation("com.commit451:broadcastreceiverobservable:2.0.1")
+}
+```
 
 # Usage
 To start listening for connectivity change events:
