@@ -8,7 +8,8 @@ android {
 
     defaultConfig {
         applicationId = "com.commit451.broadcastreceiverobservable.sample"
-        minSdk = 21
+        // appcompat 1.8 requires API 23; the library still supports API 21.
+        minSdk = 23
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
