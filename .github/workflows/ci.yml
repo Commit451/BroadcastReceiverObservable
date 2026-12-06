@@ -20,15 +20,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Configure JDK
+      - name: Configure compiler JDK
         uses: actions/setup-java@v6.3.0
         with:
           distribution: zulu
-          java-version: '21'
+          java-version: '17'
+
+      - name: Configure Gradle JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: zulu
+          java-version: '25'
 
       - name: Set up Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6.4.1
 
       - name: Build, test, lint, and verify local publication
-        run: ./gradlew build lintRelease :broadcastreceiverobservable:publishToMavenLocal --warning-mode all
+        run: >-
+          ./gradlew clean build lintRelease :app:bundleRelease
+          :broadcastreceiverobservable:publishToMavenLocal
+          -Dorg.gradle.java.installations.paths="$JAVA_HOME_17_X64,$JAVA_HOME"
+          --warning-mode all

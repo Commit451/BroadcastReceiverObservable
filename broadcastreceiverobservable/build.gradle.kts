@@ -13,10 +13,14 @@ version = providers.gradleProperty("VERSION_NAME").get()
 
 android {
     namespace = "com.commit451.broadcastreceiverobservable"
-    compileSdk = 37
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
-        minSdk = 21
+        minSdk = libs.versions.minSdk.get().toInt()
     }
 
     compileOptions {
@@ -27,6 +31,10 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
+}
+
+kotlin {
+    jvmToolchain(17)
 }
 
 dependencies {
