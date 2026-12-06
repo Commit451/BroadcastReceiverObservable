@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Validate release version
         shell: bash
@@ -30,17 +32,26 @@ jobs:
             exit 1
           fi
 
-      - name: Configure JDK
+      - name: Configure compiler JDK
         uses: actions/setup-java@v6.3.0
         with:
           distribution: zulu
-          java-version: '21'
+          java-version: '17'
+
+      - name: Configure Gradle JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: zulu
+          java-version: '25'
 
       - name: Set up Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@v6.4.1
 
       - name: Build, test, and lint release
-        run: ./gradlew build lintRelease -PVERSION_NAME="$GITHUB_REF_NAME" --warning-mode all
+        run: >-
+          ./gradlew clean build lintRelease :app:bundleRelease
+          -Dorg.gradle.java.installations.paths="$JAVA_HOME_17_X64,$JAVA_HOME"
+          -PVERSION_NAME="$GITHUB_REF_NAME" --warning-mode all
 
       - name: Release to Maven Central
         shell: bash
@@ -51,7 +62,7 @@ jobs:
               exit 1
             fi
           done
-          ./gradlew :broadcastreceiverobservable:publishAndReleaseToMavenCentral -PVERSION_NAME="$GITHUB_REF_NAME" --no-configuration-cache
+          ./gradlew :broadcastreceiverobservable:publishAndReleaseToMavenCentral -Dorg.gradle.java.installations.paths="$JAVA_HOME_17_X64,$JAVA_HOME" -PVERSION_NAME="$GITHUB_REF_NAME" --no-configuration-cache
         env:
           RELEASE_SIGNING_ENABLED: 'true'
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
